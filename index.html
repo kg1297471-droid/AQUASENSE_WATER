@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AquaSense — Water Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="ambient ambient-a"></div>
+<div class="ambient ambient-b"></div>
+<div class="grid-bg"></div>
+
+
+<!-- BOOT SCREEN -->
+<div id="boot" class="boot">
+
+  <div class="boot-card">
+
+    <div class="boot-logo">
+      A<span>Q</span>
+    </div>
+
+    <div class="boot-title">
+      AQUASENSE
+    </div>
+
+    <div class="boot-sub">
+      WATER INTELLIGENCE SYSTEM
+    </div>
+
+    <div class="boot-line">
+      <span id="bootBar"></span>
+    </div>
+
+    <div id="bootText">
+      INITIALIZING TELEMETRY...
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="app">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+  <div class="brand">
+
+    <div class="brand-mark">
+      AQ
+    </div>
+
+    <div>
+      <strong>AQUASENSE</strong>
+      <span>INTELLIGENCE CORE</span>
+    </div>
+
+  </div>
+
+
+  <!-- NODE STATUS -->
+
+  <div class="node-card">
+
+    <div class="node-top">
+
+      <span class="status-dot" id="sideDot"></span>
+
+      <span id="sideStatus">
+        CONNECTING
+      </span>
+
+    </div>
+
+    <div class="node-name">
+      ESP32 SENSOR NODE
+    </div>
+
+    <div class="node-ip" id="sideIP">
+      192.168.4.1
+    </div>
+
+  </div>
+
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <a class="nav-item active" href="#overview">
+      01
+      <span>Overview</span>
+    </a>
+
+    <a class="nav-item" href="#telemetry">
+      02
+      <span>Telemetry</span>
+    </a>
+
+    <a class="nav-item" href="#chemistry">
+      03
+      <span>Chemistry</span>
+    </a>
+
+    <a class="nav-item" href="#device">
+      04
+      <span>Device Health</span>
+    </a>
+
+  </nav>
+
+
+  <div class="side-bottom">
+
+    <button id="pauseBtn" class="side-btn">
+      PAUSE STREAM
+    </button>
+
+    <button id="exportBtn" class="side-btn">
+      EXPORT CSV
+    </button>
+
+  </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+  <div>
+
+    <div class="eyebrow">
+      WATER INTELLIGENCE / LIVE MONITORING
+    </div>
+
+    <h1>
+      Command Center
+    </h1>
+
+  </div>
+
+
+  <div class="top-actions">
+
+
+    <div class="connection">
+
+      <span class="live-dot" id="liveDot"></span>
+
+      <div>
+
+        <b id="connectionText">
+          CONNECTING
+        </b>
+
+        <small id="lastPacket">
+          Waiting for telemetry
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <div class="clock" id="clock">
+      --:--:--
+    </div>
+
+
+    <button
+      class="icon-btn"
+      id="refreshBtn"
+      title="Refresh">
+
+      ↻
+
+    </button>
+
+  </div>
+
+</header>
+
+
+
+<!-- ================= OVERVIEW ================= -->
+
+<section id="overview" class="hero-grid">
+
+
+  <!-- MAIN WATER STATE -->
+
+  <div class="hero-card panel">
+
+    <div class="panel-label">
+      CURRENT WATER STATE
+    </div>
+
+
+    <div class="hero-main">
+
+
+      <div>
+
+        <div class="tiny-label">
+          TOTAL DISSOLVED SOLIDS
+        </div>
+
+
+        <div class="tds-number">
+
+          <span id="tdsValue">
+            --
+          </span>
+
+          <small>
+            ppm
+          </small>
+
+        </div>
+
+
+        <div class="state-row">
+
+          <span
+            class="state-pill"
+            id="qualityPill">
+
+            WAITING
+
+          </span>
+
+
+          <span id="qualityDetail">
+            Awaiting live sensor data
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- RADAR -->
+
+      <div class="radar">
+
+        <div class="radar-ring r1"></div>
+        <div class="radar-ring r2"></div>
+        <div class="radar-ring r3"></div>
+
+        <div class="radar-sweep"></div>
+
+        <div class="radar-core"></div>
+
+        <span class="radar-cross c1"></span>
+        <span class="radar-cross c2"></span>
+
+      </div>
+
+    </div>
+
+
+    <div class="hero-footer">
+
+      <span>
+        NODE
+        <b id="heroIP">--</b>
+      </span>
+
+      <span>
+        UPTIME
+        <b id="uptime">--</b>
+      </span>
+
+      <span>
+        SIGNAL
+        <b id="rssi">--</b>
+      </span>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- QUALITY -->
+
+  <div class="metric-card panel">
+
+    <div class="metric-head">
+
+      <span>
+        QUALITY INDEX
+      </span>
+
+      <i>
+        Q
+      </i>
+
+    </div>
+
+
+    <div class="metric-value">
+
+      <span id="qualityScore">
+        --
+      </span>
+
+      <small>
+        /100
+      </small>
+
+    </div>
+
+
+    <div class="meter">
+
+      <span id="qualityMeter"></span>
+
+    </div>
+
+
+    <div
+      class="metric-foot"
+      id="qualityText">
+
+      Waiting for node
+
+    </div>
+
+  </div>
+
+
+
+  <!-- VOLTAGE -->
+
+  <div class="metric-card panel">
+
+    <div class="metric-head">
+
+      <span>
+        SENSOR VOLTAGE
+      </span>
+
+      <i>
+        V
+      </i>
+
+    </div>
+
+
+    <div class="metric-value">
+
+      <span id="voltage">
+        --
+      </span>
+
+      <small>
+        V
+      </small>
+
+    </div>
+
+
+    <div class="mini-spark">
+
+      <canvas id="voltageMini"></canvas>
+
+    </div>
+
+
+    <div class="metric-foot">
+      ADC telemetry
+    </div>
+
+  </div>
+
+
+
+  <!-- STREAM HEALTH -->
+
+  <div class="metric-card panel">
+
+    <div class="metric-head">
+
+      <span>
+        STREAM HEALTH
+      </span>
+
+      <i>
+        RX
+      </i>
+
+    </div>
+
+
+    <div class="metric-value">
+
+      <span id="packetCount">
+        0
+      </span>
+
+      <small>
+        packets
+      </small>
+
+    </div>
+
+
+    <div
+      class="health-bars"
+      id="healthBars">
+    </div>
+
+
+    <div
+      class="metric-foot"
+      id="streamHealth">
+
+      No packets received
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ================= TELEMETRY ================= -->
+
+<section id="telemetry" class="section">
+
+
+  <div class="section-head">
+
+    <div>
+
+      <div class="eyebrow">
+        REAL-TIME SIGNAL ANALYSIS
+      </div>
+
+      <h2>
+        Telemetry Stream
+      </h2>
+
+    </div>
+
+
+    <div class="range-group">
+
+      <button
+        class="range active"
+        data-range="30">
+
+        30S
+
+      </button>
+
+      <button
+        class="range"
+        data-range="60">
+
+        1M
+
+      </button>
+
+      <button
+        class="range"
+        data-range="300">
+
+        5M
+
+      </button>
+
+      <button
+        class="range"
+        data-range="900">
+
+        15M
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="telemetry-grid">
+
+
+    <!-- TDS GRAPH -->
+
+    <div class="chart-panel panel large-chart">
+
+      <div class="chart-head">
+
+        <div>
+
+          <span class="chart-kicker">
+            LIVE TDS
+          </span>
+
+          <strong id="chartCurrent">
+            -- ppm
+          </strong>
+
+        </div>
+
+
+        <div class="chart-stats">
+
+          <span>
+            MIN
+            <b id="tdsMin">--</b>
+          </span>
+
+          <span>
+            AVG
+            <b id="tdsAvg">--</b>
+          </span>
+
+          <span>
+            MAX
+            <b id="tdsMax">--</b>
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <canvas id="tdsChart"></canvas>
+
+    </div>
+
+
+
+    <!-- TREND GRAPH -->
+
+    <div class="chart-panel panel">
+
+      <div class="chart-head">
+
+        <div>
+
+          <span class="chart-kicker">
+            SIGNAL BEHAVIOR
+          </span>
+
+          <strong id="trendText">
+            STANDBY
+          </strong>
+
+        </div>
+
+
+        <div
+          class="trend-icon"
+          id="trendIcon">
+
+          —
+
+        </div>
+
+      </div>
+
+
+      <canvas id="trendChart"></canvas>
+
+
+      <div class="trend-foot">
+
+        <span>
+          Current
+        </span>
+
+        <b id="trendDelta">
+          --
+        </b>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ================= CHEMISTRY ================= -->
+
+<section id="chemistry" class="section">
+
+
+  <div class="section-head compact">
+
+    <div>
+
+      <div class="eyebrow">
+        ESTIMATED CHEMISTRY
+      </div>
+
+      <h2>
+        Mineral Profile
+      </h2>
+
+    </div>
+
+
+    <span class="info-note">
+
+      TDS-based estimates • not direct ion measurements
+
+    </span>
+
+  </div>
+
+
+
+  <div class="chem-grid">
+
+
+    <!-- CALCIUM -->
+
+    <div class="chem-card panel">
+
+      <div class="chem-icon">
+        Ca
+      </div>
+
+      <div class="chem-name">
+        CALCIUM
+      </div>
+
+      <div class="chem-value">
+
+        <span id="calcium">
+          --
+        </span>
+
+        <small>
+          mg/L
+        </small>
+
+      </div>
+
+      <div class="chem-bar">
+
+        <span id="calciumBar"></span>
+
+      </div>
+
+      <div class="chem-range">
+        MODEL ESTIMATE
+      </div>
+
+    </div>
+
+
+
+    <!-- MAGNESIUM -->
+
+    <div class="chem-card panel">
+
+      <div class="chem-icon">
+        Mg
+      </div>
+
+      <div class="chem-name">
+        MAGNESIUM
+      </div>
+
+      <div class="chem-value">
+
+        <span id="magnesium">
+          --
+        </span>
+
+        <small>
+          mg/L
+        </small>
+
+      </div>
+
+      <div class="chem-bar">
+
+        <span id="magnesiumBar"></span>
+
+      </div>
+
+      <div class="chem-range">
+        MODEL ESTIMATE
+      </div>
+
+    </div>
+
+
+
+    <!-- SODIUM -->
+
+    <div class="chem-card panel">
+
+      <div class="chem-icon">
+        Na
+      </div>
+
+      <div class="chem-name">
+        SODIUM
+      </div>
+
+      <div class="chem-value">
+
+        <span id="sodium">
+          --
+        </span>
+
+        <small>
+          mg/L
+        </small>
+
+      </div>
+
+      <div class="chem-bar">
+
+        <span id="sodiumBar"></span>
+
+      </div>
+
+      <div class="chem-range">
+        MODEL ESTIMATE
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ================= DEVICE ================= -->
+
+<section id="device" class="section">
+
+
+  <div class="section-head compact">
+
+    <div>
+
+      <div class="eyebrow">
+        SYSTEM DIAGNOSTICS
+      </div>
+
+      <h2>
+        Device Health
+      </h2>
+
+    </div>
+
+
+    <span
+      class="device-state"
+      id="deviceState">
+
+      WAITING FOR NODE
+
+    </span>
+
+  </div>
+
+
+
+  <div class="device-grid">
+
+
+    <!-- DIAGNOSTICS -->
+
+    <div class="diagnostic panel">
+
+      <div class="diag-row">
+
+        <span>
+          NETWORK ADDRESS
+        </span>
+
+        <b id="deviceIP">
+          --
+        </b>
+
+      </div>
+
+
+      <div class="diag-row">
+
+        <span>
+          WIFI RSSI
+        </span>
+
+        <b id="deviceRSSI">
+          --
+        </b>
+
+      </div>
+
+
+      <div class="diag-row">
+
+        <span>
+          SENSOR VOLTAGE
+        </span>
+
+        <b id="deviceVoltage">
+          --
+        </b>
+
+      </div>
+
+
+      <div class="diag-row">
+
+        <span>
+          UPTIME
+        </span>
+
+        <b id="deviceUptime">
+          --
+        </b>
+
+      </div>
+
+
+      <div class="diag-row">
+
+        <span>
+          CALIBRATION
+        </span>
+
+        <b id="calibration">
+          --
+        </b>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- LOGS -->
+
+    <div class="log-panel panel">
+
+      <div class="log-head">
+
+        <span>
+          DIAGNOSTIC STREAM
+        </span>
+
+        <b id="logState">
+          READY
+        </b>
+
+      </div>
+
+
+      <div
+        id="logs"
+        class="logs">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<footer>
+
+  <span>
+    AQUASENSE CORE / ESP32 TELEMETRY
+  </span>
+
+  <span id="footerStatus">
+    LOCAL SENSOR NETWORK
+  </span>
+
+</footer>
+
+
+</main>
+
+</div>
+
+
+<div
+  id="toast"
+  class="toast">
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
